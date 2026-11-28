@@ -10,7 +10,7 @@ import org.jsoup.Jsoup
 import timber.log.Timber
 
 private val IMG_TAG_REGEX = Regex("<img\\b", RegexOption.IGNORE_CASE)
-private val COLLAPSE_SPACES = Regex("[ ]+")
+private val COLLAPSE_SPACES = Regex("[ ]+"); private val HTML_ELEMENT_NAMES = setOf("p", "div", "span", "br", "a", "b", "i", "strong", "em", "img", "ul", "ol", "li", "table", "tr", "td", "th", "h1", "h2", "h3", "h4", "h5", "h6", "html", "body", "head", "script", "style", "meta", "link", "hr", "section", "article", "main", "iframe", "input", "form", "label", "button"); private fun stripHtmlElementsPreservingLiterals(text: String): String = STRIP_HTML_TAGS.replace(text) { m -> val n = m.value.drop(1).dropWhile { it == '/' }.takeWhile { it.isLetterOrDigit() || it == '-' }.lowercase(); if (n in HTML_ELEMENT_NAMES) "" else m.value }
 private val PARAGRAPH_BREAK = Regex("\\n\\s*\\n")
 
 internal suspend fun textToItemsConverter(
@@ -131,8 +131,8 @@ private fun buildBodyItems(
     userRegexRules: List<RegexRule>,
     sentenceSplittingEnabled: Boolean = false
 ): List<ReaderItem.Body> {
-    val cleanText = text
-        .replace(STRIP_HTML_TAGS, "")
+    val cleanText = stripHtmlElementsPreservingLiterals(text)
+        .replace(Regex("(?!)"), "")
         .replace("<", "⟨")
         .replace(">", "⟩")
         .replace("\r\n", "\n")
