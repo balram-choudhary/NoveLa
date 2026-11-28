@@ -133,8 +133,8 @@ private fun buildBodyItems(
 ): List<ReaderItem.Body> {
     val cleanText = stripHtmlElementsPreservingLiterals(text)
         .replace(Regex("(?!)"), "")
-        .replace("<", "⟨")
-        .replace(">", "⟩")
+        .replace("<", "<")
+        .replace(">", ">")
         .replace("\r\n", "\n")
         .replace("\u00A0", " ")
         .replace(COLLAPSE_SPACES, " ")
