@@ -113,4 +113,16 @@ class TextToItemsConverterTest {
             bodies.map { it.text }
         )
     }
+    @Test
+    fun angleBracketedWordsAndComparisonsArePreserved() = runTest {
+        val text = "[You have gained insight into the [MAJOR LAW]<Hope>... <Despair> <MAJOR LAW> A < B [[<Hope>]]"
+        val bodies = convertToBodies(text, sentenceSplittingEnabled = true)
+        assertEquals(listOf(text), bodies.map { it.text })
+    }
+
+    @Test
+    fun standardHtmlTagsAreRemovedButTheirTextIsKept() = runTest {
+        val bodies = convertToBodies("<p>one <span>two</span></p><div> three</div>", sentenceSplittingEnabled = true)
+        assertEquals(listOf("one two three"), bodies.map { it.text })
+    }
 }
